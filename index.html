@@ -704,18 +704,36 @@ function botMove() {
 
   let choice;
 
-  if (level === 1 && Math.random() < 0.30) {
+  if (level === 1 && Math.random() < 0.35) {
     choice = moves[Math.floor(Math.random() * moves.length)];
   } else {
-    const depth = level === 1 ? 1 : 2;
-    const noise = level === 1 ? 0.25 : level === 2 ? 0.08 : 0;
+    const scored = moves.map(move => {
+      game.move(move);
+      const score = -search(0, -Infinity, Infinity);
+      game.undo();
 
-    choice = bestMove(moves, depth, noise);
+      return {
+        move,
+        score
+      };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+
+    if (level === 1) {
+      const pool = scored.slice(0, Math.max(3, Math.round(scored.length * 0.35)));
+      choice = pool[Math.floor(Math.random() * pool.length)].move;
+    } else if (level === 2) {
+      const pool = scored.slice(0, Math.max(2, Math.round(scored.length * 0.15)));
+      choice = pool[Math.floor(Math.random() * pool.length)].move;
+    } else {
+      choice = scored[0].move;
+    }
   }
 
   makeMove(choice);
   busy = false;
-}
+  }
 
 function bestMove(moves, depth, noise) {
   const scored = moves.map(move => {
@@ -862,7 +880,7 @@ function askAI() {
 
     const quick = legalMoves.map(move => {
       game.move(move);
-      const score = -search(1, -Infinity, Infinity);
+      const score = -search(0, -Infinity, Infinity);
       game.undo();
 
       return {
@@ -873,31 +891,18 @@ function askAI() {
 
     quick.sort((a, b) => b.score - a.score);
 
-    const topCandidates = quick.slice(0, 4);
-
-    const candidates = topCandidates.map(item => {
-      game.move(item.move);
-      const score = -search(1, -Infinity, Infinity);
-      const reason = buildReason(item.move, color);
-      game.undo();
-
-      return {
-        move: item.move,
-        score,
-        reason
-      };
-    });
-
-    candidates.sort((a, b) => b.score - a.score);
-
-    const top = candidates.slice(0, 3);
+    const top = quick.slice(0, 3).map(item => ({
+      move: item.move,
+      score: item.score,
+      reason: buildReason(item.move, color)
+    }));
 
     renderSuggestions(top);
     coach(`Nước ưu tiên: ${top[0].move.san} — ${top[0].reason}.`);
 
     loadingEl.classList.remove("show");
     aiThinking = false;
-  }, 500);
+  }, 400);
 }
 
 function buildReason(move, color) {
