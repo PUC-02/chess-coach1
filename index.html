@@ -4,375 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess Coach</title>
-
 <style>
-:root{
-  --bg:#f4f7f5;
-  --card:#fff;
-  --text:#17222b;
-  --muted:#64748b;
-  --line:#e2e8e4;
-  --green:#2f7d5b;
-  --green-soft:#e8f3ee;
-  --light:#eeeed2;
-  --dark:#779556;
-  --accent:#2563eb;
-}
-
+:root{--bg:#f4f7f5;--card:#fff;--text:#17222b;--muted:#64748b;--line:#e2e8e4;--green:#2f7d5b;--green-soft:#e8f3ee;--light:#eeeed2;--dark:#779556;--accent:#2563eb}
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-
-header{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  padding:16px 24px;
-}
-
-.brand{
-  max-width:1120px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.logo{
-  width:44px;
-  height:44px;
-  display:grid;
-  place-items:center;
-  font-size:26px;
-  color:#fff;
-  background:var(--green);
-  border-radius:12px;
-}
-
-h1{margin:0;font-size:20px;font-weight:800}
-
-header p{margin:2px 0 0;font-size:13px;color:var(--muted)}
-
-main{
-  max-width:1120px;
-  margin:24px auto;
-  padding:0 20px;
-  display:grid;
-  grid-template-columns:minmax(0,620px) minmax(320px,420px);
-  gap:20px;
-  align-items:start;
-}
-
-@media(max-width:980px){
-  main{grid-template-columns:1fr}
-}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px;
-  box-shadow:0 8px 24px rgba(15,23,42,.05);
-}
-
-.board-frame{
-  width:100%;
-  max-width:560px;
-  margin:auto;
-}
-
-#board{
-  display:grid;
-  grid-template-columns:repeat(8,1fr);
-  grid-template-rows:repeat(8,1fr);
-  width:100%;
-  aspect-ratio:1/1;
-  border-radius:10px;
-  overflow:hidden;
-  box-shadow:0 0 0 1px rgba(15,23,42,.12);
-  user-select:none;
-}
-
-.square{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  height:100%;
-  min-width:0;
-  min-height:0;
-  cursor:pointer;
-}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}
+.brand{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;display:grid;place-items:center;font-size:25px;color:#fff;background:var(--green);border-radius:12px}
+h1{margin:0;font-size:19px;font-weight:800}
+header p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+main{max-width:1120px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,620px) minmax(320px,420px);gap:18px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.board-frame{width:100%;max-width:560px;margin:auto}
+#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12);user-select:none;-webkit-tap-highlight-color:transparent}
+.square{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;cursor:pointer}
 .light{background:var(--light)}
 .dark{background:var(--dark)}
-
 .square.selected{box-shadow:inset 0 0 0 4px #facc15}
-
-.square.legal::after{
-  content:"";
-  position:absolute;
-  width:26%;
-  height:26%;
-  border-radius:50%;
-  background:rgba(21,128,61,.55);
-}
-
-.square.capture::after{
-  width:88%;
-  height:88%;
-  border-radius:8px;
-  background:transparent;
-  box-shadow:inset 0 0 0 4px rgba(220,38,38,.75);
-}
-
-.piece{
-  font-size:clamp(24px,6.2vw,46px);
-  line-height:1;
-  pointer-events:none;
-  z-index:2;
-}
-
-.piece.w{
-  color:#fff;
-  text-shadow:0 0 2px #1f2937,0 0 4px #1f2937,0 2px 3px rgba(0,0,0,.45);
-}
-
-.piece.b{
-  color:#1f2937;
-  text-shadow:0 1px 2px rgba(255,255,255,.55);
-}
-
-.coord{
-  position:absolute;
-  font-size:clamp(8px,1.4vw,11px);
-  font-weight:700;
-  opacity:.8;
-  pointer-events:none;
-  z-index:1;
-}
-
-.file{right:4px;bottom:2px}
-.rank{left:4px;top:2px}
-
+.square.last{background-image:linear-gradient(rgba(250,204,21,.38),rgba(250,204,21,.38))}
+.square.legal::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(21,128,61,.55)}
+.square.capture::after{width:88%;height:88%;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 4px rgba(220,38,38,.75)}
+.piece{font-size:clamp(24px,8vw,46px);line-height:1;pointer-events:none;z-index:2}
+.piece.w{color:#fff;text-shadow:0 0 2px #1f2937,0 0 4px #1f2937,0 2px 3px rgba(0,0,0,.45)}
+.piece.b{color:#1f2937;text-shadow:0 1px 2px rgba(255,255,255,.55)}
+.coord{position:absolute;font-size:clamp(8px,2vw,11px);font-weight:700;opacity:.85;pointer-events:none;z-index:1}
+.file{right:3px;bottom:1px}
+.rank{left:3px;top:1px}
 .light .coord{color:#779556}
 .dark .coord{color:#eeeed2}
-
-.eval-bar-wrap{margin-top:16px}
-
-.eval-labels{
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  font-weight:700;
-  color:var(--muted);
-  margin-bottom:6px;
-}
-
-.eval-bar{
-  height:14px;
-  border-radius:999px;
-  overflow:hidden;
-  background:#1f2937;
-  border:1px solid var(--line);
-}
-
-.eval-white{
-  height:100%;
-  width:50%;
-  background:linear-gradient(90deg,#fff,#e5e7eb);
-  transition:width .35s ease;
-}
-
-.toolbar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:16px;
-}
-
-select,button{
-  font:inherit;
-  font-size:14px;
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--text);
-  border-radius:10px;
-  padding:10px 14px;
-  cursor:pointer;
-}
-
-button.primary{
-  background:var(--green);
-  border-color:var(--green);
-  color:#fff;
-  font-weight:700;
-}
-
-.status{
-  margin-top:14px;
-  font-weight:700;
-  color:var(--green);
-}
-
-.badge{
-  margin-top:12px;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 14px;
-  border-radius:999px;
-  font-weight:800;
-  font-size:14px;
-  border:1px solid var(--line);
-  background:#fff;
-}
-
+.eval-bar-wrap{margin-top:14px}
+.eval-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.eval-bar{height:14px;border-radius:999px;overflow:hidden;background:#1f2937;border:1px solid var(--line)}
+.eval-white{height:100%;width:50%;background:linear-gradient(90deg,#fff,#e5e7eb);transition:width .35s ease}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+select,button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:10px 12px;cursor:pointer}
+button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+button:disabled{opacity:.55;cursor:not-allowed}
+.status{margin-top:12px;font-weight:700;color:var(--green)}
+.badge{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid var(--line);background:#fff}
 .badge.hidden{display:none}
-
-.b-brilliant{color:#1e9e57;background:#e7f8ef;border-color:#a7e3c3}
 .b-great{color:#2563eb;background:#eaf2ff;border-color:#bcd3fb}
-.b-best{color:#16a34a;background:#ecfdf3;border-color:#b6e6c7}
 .b-good{color:#4b5563;background:#f3f4f6}
-.b-inaccuracy{color:#b45309;background:#fff7e6;border-color:#fcd9a1}
 .b-mistake{color:#c2410c;background:#fff1e7;border-color:#fdba8c}
 .b-blunder{color:#b91c1c;background:#feecec;border-color:#fca5a5}
-
-.coach-head{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.pulse{
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 0 4px var(--green-soft);
-}
-
+.coach-head{display:flex;align-items:center;gap:10px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
 h2{margin:0;font-size:16px}
-
-.coach-message{
-  margin-top:14px;
-  padding:14px;
-  border-radius:12px;
-  background:var(--green-soft);
-  color:#1f4d3b;
-  font-size:14px;
-  line-height:1.5;
-}
-
-.section-title{
-  margin:18px 0 10px;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-
+.engine-state{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.coach-message{margin-top:12px;padding:13px;border-radius:12px;background:var(--green-soft);color:#1f4d3b;font-size:14px;line-height:1.5}
+.section-title{margin:16px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .suggestions{display:grid;gap:8px}
-
-.suggestion{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:11px 12px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#fff;
-  cursor:pointer;
-  transition:.15s;
-}
-
-.suggestion:hover{
-  border-color:var(--green);
-  background:var(--green-soft);
-}
-
+.suggestion{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.suggestion:active{background:var(--green-soft)}
 .suggestion-move{font-weight:800;font-size:15px}
-
-.suggestion-reason{
-  margin-top:3px;
-  font-size:12.5px;
-  color:var(--muted);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.suggestion-score{
-  flex-shrink:0;
-  font-family:ui-monospace,monospace;
-  font-size:13px;
-  font-weight:700;
-  color:var(--accent);
-}
-
-.moves{
-  max-height:180px;
-  overflow:auto;
-  font-family:ui-monospace,monospace;
-  font-size:13px;
-  line-height:1.8;
-  background:#f8fafc;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:10px;
-}
-
-.ai-action{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-top:16px;
-}
-
-.loading{
-  display:none;
-  align-items:center;
-  gap:5px;
-}
-
+.suggestion-reason{margin-top:3px;font-size:12.5px;color:var(--muted)}
+.suggestion-score{flex-shrink:0;font-family:ui-monospace,monospace;font-size:13px;font-weight:700;color:var(--accent)}
+.moves{max-height:160px;overflow:auto;font-family:ui-monospace,monospace;font-size:13px;line-height:1.8;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+.ai-action{display:flex;align-items:center;gap:12px;margin-top:14px}
+.loading{display:none;align-items:center;gap:5px}
 .loading.show{display:flex}
-
-.loading span{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  animation:bounce 1s infinite ease-in-out;
-}
-
+.loading span{width:8px;height:8px;border-radius:50%;background:var(--green);animation:bounce 1s infinite ease-in-out}
 .loading span:nth-child(2){animation-delay:.15s}
 .loading span:nth-child(3){animation-delay:.3s}
-
-@keyframes bounce{
-  0%,80%,100%{transform:translateY(0);opacity:.45}
-  40%{transform:translateY(-6px);opacity:1}
-}
-
-.error{
-  margin-top:14px;
-  padding:12px;
-  border-radius:10px;
-  background:#feecec;
-  color:#b91c1c;
-  font-weight:700;
-}
-
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-6px);opacity:1}}
+.error{margin-top:12px;padding:12px;border-radius:10px;background:#feecec;color:#b91c1c;font-weight:700}
 .error.hidden{display:none}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -380,41 +79,30 @@ h2{margin:0;font-size:16px}
     <span class="logo">♞</span>
     <div>
       <h1>Chess Coach</h1>
-      <p>Phân tích trực tiếp · Gợi ý nước đi · Sửa lỗi tư duy</p>
+      <p>Stockfish thật · Gợi ý nước đi · Sửa lỗi tư duy</p>
     </div>
   </div>
 </header>
 
 <main>
   <section class="card">
-    <div class="board-frame">
-      <div id="board"></div>
-    </div>
+    <div class="board-frame"><div id="board"></div></div>
 
     <div class="eval-bar-wrap">
-      <div class="eval-labels">
-        <span>Đen</span>
-        <span id="evalText">0.00</span>
-        <span>Trắng</span>
-      </div>
-
-      <div class="eval-bar">
-        <div id="evalWhite" class="eval-white"></div>
-      </div>
+      <div class="eval-labels"><span>Đen</span><span id="evalText">0.00</span><span>Trắng</span></div>
+      <div class="eval-bar"><div id="evalWhite" class="eval-white"></div></div>
     </div>
 
     <div class="toolbar">
       <select id="level">
-        <option value="1">Cơ bản · Người bình thường</option>
-        <option value="2">Chuyên nghiệp · Nhìn xa</option>
-        <option value="3">Đại kiện tướng · Bậc thầy</option>
+        <option value="1">Cơ bản · ~1000–1200</option>
+        <option value="2" selected>Chuyên nghiệp · ~1800–2000</option>
+        <option value="3">Đại kiện tướng · Tối đa</option>
       </select>
-
       <select id="playerColor">
         <option value="w">Bạn cờ Trắng</option>
         <option value="b">Bạn cờ Đen</option>
       </select>
-
       <button id="newGame" class="primary">Ván mới</button>
       <button id="undo">Đi lại</button>
     </div>
@@ -428,19 +116,14 @@ h2{margin:0;font-size:16px}
     <div class="coach-head">
       <span class="pulse"></span>
       <h2>AI Coach</h2>
+      <span id="engineState" class="engine-state">Engine: đang tải...</span>
     </div>
 
-    <div id="coachMessage" class="coach-message">
-      Bấm “Hỏi AI” để phân tích nước đi tiếp theo.
-    </div>
+    <div id="coachMessage" class="coach-message">Bấm “Hỏi AI” để Stockfish phân tích thế cờ.</div>
 
     <div class="ai-action">
       <button id="askAI" class="primary">Hỏi AI</button>
-      <div id="loading" class="loading">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <div id="loading" class="loading"><span></span><span></span><span></span></div>
     </div>
 
     <div class="section-title">Phân tích AI</div>
@@ -452,7 +135,6 @@ h2{margin:0;font-size:16px}
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-
 <script>
 if (typeof Chess === "undefined") {
   document.write('<script src="https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.min.js"></script>');
@@ -460,12 +142,14 @@ if (typeof Chess === "undefined") {
 </script>
 
 <script>
-if (typeof Chess === "undefined") {
-  document.write('<script src="https://unpkg.com/chess.js@0.10.3/chess.min.js"></script>');
-}
-</script>
+const ENGINE_URL = "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
 
-<script>
+const LEVELS = {
+  1: { skill: 1,  movetime: 250,  depth: 5 },
+  2: { skill: 12, movetime: 700,  depth: 10 },
+  3: { skill: 20, movetime: 1400, depth: 18 }
+};
+
 const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
 const coachEl = document.getElementById("coachMessage");
@@ -477,33 +161,558 @@ const badgeEl = document.getElementById("moveBadge");
 const errorEl = document.getElementById("errorMessage");
 const loadingEl = document.getElementById("loading");
 const askAIButton = document.getElementById("askAI");
+const engineStateEl = document.getElementById("engineState");
 
 let game;
 let selected = null;
+let lastMove = null;
 let playerColor = "w";
 let busy = false;
 let aiThinking = false;
+let gameToken = 0;
 
-const glyphs = {
-  k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟"
+const glyphs = { k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟" };
+const centerSquares = ["d4","d5","e4","e5"];
+const developmentSquares = ["c3","f3","c6","f6","c4","f4","c5","f5"];
+const pieceValues = { p:100, n:320, b:330, r:500, q:900, k:0 };
+
+/* ================= STOCKFISH (Web Worker) ================= */
+let engine = null;
+let engineReady = false;
+let pending = null;
+let engineQueue = Promise.resolve();
+
+async function initEngine() {
+  try {
+    const response = await fetch(ENGINE_URL);
+    if (!response.ok) throw new Error("fetch failed");
+
+    const code = await response.text();
+    const blob = new Blob([code], { type: "text/javascript" });
+
+    engine = new Worker(URL.createObjectURL(blob));
+    engine.onmessage = event => {
+      const line = typeof event.data === "string" ? event.data : String(event.data);
+      onEngineLine(line);
+    };
+    engine.onerror = () => setEngineFailed();
+
+    engine.postMessage("uci");
+  } catch (error) {
+    setEngineFailed();
+  }
+}
+
+function setEngineFailed() {
+  engineReady = false;
+  engineStateEl.textContent = "Engine: lỗi tải";
+  errorEl.textContent = "Không tải được Stockfish. Bot sẽ dùng chế độ yếu dự phòng.";
+  errorEl.classList.remove("hidden");
+}
+
+function onEngineLine(line) {
+  if (line === "uciok") {
+    engine.postMessage("isready");
+    return;
+  }
+
+  if (line === "readyok") {
+    engineReady = true;
+    engineStateEl.textContent = "Engine: Stockfish sẵn sàng";
+    return;
+  }
+
+  if (!pending) return;
+
+  if (line.startsWith("info") && line.includes(" pv ")) {
+    const idx = Number((line.match(/multipv (d+)/) || [0, 1])[1]);
+    const cp = line.match(/score cp (-?d+)/);
+    const mate = line.match(/score mate (-?d+)/);
+    const pv = line.match(/ pv (S+)/);
+    const depth = line.match(/ depth (d+)/);
+
+    pending.lines[idx] = {
+      uci: pv[1],
+      cp: cp ? Number(cp[1]) : null,
+      mate: mate ? Number(mate[1]) : null,
+      depth: depth ? Number(depth[1]) : 0
+    };
+    return;
+  }
+
+  if (line.startsWith("bestmove")) {
+    const best = line.split(" ")[1];
+    const done = pending;
+    pending = null;
+    clearTimeout(done.timer);
+    done.resolve({ best, lines: done.lines, turn: done.turn });
+  }
+}
+
+function engineSearch(fen, options) {
+  engineQueue = engineQueue.then(() => new Promise(resolve => {
+    if (!engineReady) {
+      resolve(null);
+      return;
+    }
+
+    pending = {
+      resolve,
+      lines: {},
+      turn: fen.split(" ")[1],
+      timer: setTimeout(() => engine.postMessage("stop"), options.movetime + 4000)
+    };
+
+    engine.postMessage("setoption name Skill Level value " + options.skill);
+    engine.postMessage("setoption name MultiPV value " + (options.multipv || 1));
+    engine.postMessage("position fen " + fen);
+    engine.postMessage("go movetime " + options.movetime + " depth " + options.depth);
+  }));
+
+  return engineQueue;
+}
+
+function stopEngine() {
+  if (pending && engine) engine.postMessage("stop");
+}
+
+function whiteScore(line, turn) {
+  let value;
+
+  if (line.mate !== null) {
+    value = (line.mate > 0 ? 1 : -1) * (100000 - Math.abs(line.mate) * 100);
+  } else {
+    value = line.cp || 0;
+  }
+
+  return turn === "w" ? value : -value;
+}
+
+function scoreLabel(line, turn) {
+  if (line.mate !== null) {
+    const mateForWhite = turn === "w" ? line.mate : -line.mate;
+    return (mateForWhite > 0 ? "+M" : "-M") + Math.abs(line.mate);
+  }
+
+  const value = whiteScore(line, turn) / 100;
+  return value > 0 ? "+" + value.toFixed(2) : value.toFixed(2);
+}
+
+function uciToMove(uci) {
+  return game.moves({ verbose: true }).find(move =>
+    move.from + move.to + (move.promotion || "") === uci
+  );
+}
+
+/* ================= GAME ================= */
+function initGame() {
+  if (typeof Chess === "undefined") {
+    errorEl.textContent = "Không tải được thư viện cờ. Hãy kiểm tra Internet.";
+    errorEl.classList.remove("hidden");
+    return;
+  }
+
+  game = new Chess();
+  newGame();
+  initEngine();
+}
+
+function render() {
+  boardEl.innerHTML = "";
+  const board = game.board();
+
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const file = String.fromCharCode(97 + col);
+      const rank = 8 - row;
+      const square = file + rank;
+
+      const cell = document.createElement("div");
+      cell.className = "square " + (((row + col) % 2) ? "dark" : "light");
+
+      if (lastMove && (lastMove.from === square || lastMove.to === square)) {
+        cell.classList.add("last");
+      }
+
+      if (rank === 1) cell.insertAdjacentHTML("beforeend", `<span class="coord file">${file}</span>`);
+      if (file === "a") cell.insertAdjacentHTML("beforeend", `<span class="coord rank">${rank}</span>`);
+
+      const piece = board[row][col];
+
+      if (piece) {
+        cell.insertAdjacentHTML("beforeend", `<span class="piece ${piece.color}">${glyphs[piece.type]}</span>`);
+      }
+
+      if (selected === square) cell.classList.add("selected");
+
+      if (selected) {
+        const legal = game.moves({ square: selected, verbose: true });
+
+        if (legal.some(move => move.to === square)) {
+          cell.classList.add("legal");
+          if (piece) cell.classList.add("capture");
+        }
+      }
+
+      cell.onclick = () => onSquareClick(square);
+      boardEl.appendChild(cell);
+    }
+  }
+
+  updateStatus();
+  updateEvalBar();
+}
+
+function onSquareClick(square) {
+  if (busy || game.game_over()) return;
+
+  if (selected) {
+    const move = game.moves({ square: selected, verbose: true })
+      .find(item => item.to === square);
+
+    if (move) {
+      if (move.promotion) move.promotion = "q";
+      makeMove(move);
+      return;
+    }
+  }
+
+  const moves = game.moves({ square, verbose: true });
+  selected = moves.length && game.turn() === playerColor ? square : null;
+  render();
+}
+
+function makeMove(move) {
+  const color = game.turn();
+  const before = quickMaterial(color);
+
+  const played = game.move({
+    from: move.from,
+    to: move.to,
+    promotion: move.promotion || "q"
+  });
+
+  if (!played) return;
+
+  selected = null;
+  lastMove = { from: played.from, to: played.to };
+
+  const gaveCheck = game.in_check();
+  const after = quickMaterial(color);
+
+  render();
+  logMove(played.san);
+  clearSuggestions();
+
+  if (color === playerColor) {
+    showBadge(played, after - before, gaveCheck);
+  }
+
+  if (game.game_over()) {
+    coach(game.in_checkmate() ? "Chiếu hết." : "Ván kết thúc.");
+    return;
+  }
+
+  if (game.turn() !== playerColor) {
+    botMove();
+  }
+}
+
+async function botMove() {
+  const token = gameToken;
+  const level = LEVELS[document.getElementById("level").value];
+
+  busy = true;
+  loadingEl.classList.add("show");
+  coach("AI đang suy nghĩ...");
+
+  const result = await engineSearch(game.fen(), {
+    skill: level.skill,
+    movetime: level.movetime,
+    depth: level.depth,
+    multipv: 1
+  });
+
+  if (token !== gameToken) return;
+
+  loadingEl.classList.remove("show");
+
+  let move = null;
+
+  if (result && result.best && result.best !== "(none)") {
+    move = uciToMove(result.best);
+  }
+
+  if (!move) move = fallbackMove();
+
+  busy = false;
+  coach("Đến lượt bạn.");
+
+  if (move) makeMove(move);
+}
+
+function fallbackMove() {
+  const moves = game.moves({ verbose: true });
+  if (!moves.length) return null;
+
+  const captures = moves.filter(move => move.captured);
+  const pool = captures.length ? captures : moves;
+
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+async function askAI() {
+  if (aiThinking || busy || game.game_over()) return;
+
+  if (!engineReady) {
+    coach("Stockfish chưa sẵn sàng, đợi vài giây rồi bấm lại.");
+    return;
+  }
+
+  const token = gameToken;
+
+  aiThinking = true;
+  askAIButton.disabled = true;
+  loadingEl.classList.add("show");
+  coach("AI đang phân tích thế cờ...");
+  clearSuggestions();
+
+  const result = await engineSearch(game.fen(), {
+    skill: 20,
+    movetime: 1500,
+    depth: 16,
+    multipv: 3
+  });
+
+  if (token !== gameToken) return;
+
+  loadingEl.classList.remove("show");
+  askAIButton.disabled = false;
+  aiThinking = false;
+
+  if (!result) {
+    coach("Không phân tích được. Hãy thử lại.");
+    return;
+  }
+
+  const top = [];
+
+  Object.keys(result.lines).sort((a, b) => a - b).forEach(key => {
+    const line = result.lines[key];
+    const move = uciToMove(line.uci);
+
+    if (move) {
+      top.push({
+        move,
+        label: scoreLabel(line, result.turn),
+        reason: buildReason(move),
+        depth: line.depth
+      });
+    }
+  });
+
+  if (!top.length) {
+    coach("Không có gợi ý.");
+    return;
+  }
+
+  renderSuggestions(top);
+  coach(`Stockfish chọn ${top[0].move.san} — ${top[0].reason} (depth ${top[0].depth}).`);
+
+  const first = result.lines[1];
+  if (first) updateEvalBar(whiteScore(first, result.turn));
+}
+
+function buildReason(move) {
+  const tags = [];
+
+  game.move({ from: move.from, to: move.to, promotion: move.promotion || "q" });
+  const check = game.in_check();
+  const mate = game.in_checkmate();
+  game.undo();
+
+  if (mate) tags.push("Chiếu hết");
+  else if (check) tags.push("Tạo chiếu");
+
+  if (move.captured) tags.push("Ăn " + pieceName(move.captured));
+  if (move.promotion) tags.push("Phong cấp");
+  if (move.flags.includes("k") || move.flags.includes("q")) tags.push("Nhập thành");
+  if (centerSquares.includes(move.to)) tags.push("Kiểm soát trung tâm");
+  if (developmentSquares.includes(move.to) && (move.piece === "n" || move.piece === "b")) tags.push("Phát triển quân");
+  if (move.piece === "q" && game.history().length < 8) tags.push("Hậu ra sớm");
+
+  if (!tags.length) tags.push("Cải thiện thế cờ");
+
+  return tags.slice(0, 2).join(" · ");
+}
+
+function renderSuggestions(top) {
+  suggestionsEl.innerHTML = "";
+
+  top.forEach((item, index) => {
+    const element = document.createElement("div");
+    element.className = "suggestion";
+
+    element.innerHTML = `
+      <div>
+        <div class="suggestion-move">${index + 1}. ${item.move.san}</div>
+        <div class="suggestion-reason">${item.reason}</div>
+      </div>
+      <div class="suggestion-score">${item.label}</div>
+    `;
+
+    element.onclick = () => {
+      if (!busy) makeMove(item.move);
+    };
+
+    suggestionsEl.appendChild(element);
+  });
+}
+
+function clearSuggestions() {
+  suggestionsEl.innerHTML = "";
+}
+
+/* ================= ĐÁNH GIÁ NHANH ================= */
+function quickMaterial(color) {
+  let score = 0;
+
+  for (const row of game.board()) {
+    for (const piece of row) {
+      if (!piece) continue;
+      score += (piece.color === color ? 1 : -1) * pieceValues[piece.type];
+    }
+  }
+
+  return score;
+}
+
+function updateEvalBar(override) {
+  const value = override !== undefined ? override : quickMaterial("w");
+  const percent = 50 + Math.max(-45, Math.min(45, value / 22));
+
+  evalWhiteEl.style.width = percent + "%";
+
+  if (Math.abs(value) > 50000) {
+    evalTextEl.textContent = value > 0 ? "+M" : "-M";
+  } else {
+    evalTextEl.textContent = value > 0 ? "+" + (value / 100).toFixed(2) : (value / 100).toFixed(2);
+  }
+}
+
+function showBadge(move, change, gaveCheck) {
+  let className = "b-good";
+  let label = "Chuẩn ✅";
+  let reason = "Nước ổn";
+
+  if (move.captured) {
+    className = "b-great";
+    label = "Tuyệt vời👍";
+    reason = "Ăn " + pieceName(move.captured);
+  }
+
+  if (gaveCheck) {
+    className = "b-great";
+    label = "Tuyệt vời👍";
+    reason = "Tạo chiếu";
+  }
+
+  if (change < -300) {
+    className = "b-blunder";
+    label = "Nhảm❓❓";
+    reason = "Mất quân lớn";
+  } else if (change < -100) {
+    className = "b-mistake";
+    label = "Sai lầm❓";
+    reason = "Mất ưu thế";
+  }
+
+  badgeEl.className = "badge " + className;
+  badgeEl.textContent = label + " · " + reason;
+
+  setTimeout(() => badgeEl.classList.add("hidden"), 3500);
+}
+
+function pieceName(type) {
+  return { p:"Tốt", n:"Mã", b:"Tượng", r:"Xe", q:"Hậu", k:"Vua" }[type] || "quân";
+}
+
+function coach(text) {
+  coachEl.textContent = text;
+}
+
+function logMove(san) {
+  const element = document.createElement("div");
+  element.textContent = game.history().length + ". " + san;
+  movesEl.prepend(element);
+}
+
+function updateStatus() {
+  if (game.in_checkmate()) {
+    statusEl.textContent = (game.turn() === "w" ? "Đen" : "Trắng") + " chiếu hết!";
+  } else if (game.in_draw()) {
+    statusEl.textContent = "Hòa!";
+  } else {
+    statusEl.textContent = (game.turn() === "w" ? "Trắng" : "Đen") + " đi" + (game.in_check() ? " · Chiếu" : "");
+  }
+}
+
+function newGame() {
+  gameToken++;
+  stopEngine();
+
+  game.reset();
+  selected = null;
+  lastMove = null;
+  busy = false;
+  aiThinking = false;
+
+  movesEl.innerHTML = "";
+  clearSuggestions();
+  loadingEl.classList.remove("show");
+  askAIButton.disabled = false;
+  badgeEl.classList.add("hidden");
+
+  playerColor = document.getElementById("playerColor").value;
+  coach("Bấm “Hỏi AI” để Stockfish phân tích thế cờ.");
+  render();
+
+  if (playerColor === "b") {
+    busy = true;
+    waitEngineThenMove(gameToken);
+  }
+}
+
+function waitEngineThenMove(token) {
+  if (token !== gameToken) return;
+
+  if (engineReady || !engine) {
+    botMove();
+  } else {
+    setTimeout(() => waitEngineThenMove(token), 400);
+  }
+}
+
+document.getElementById("newGame").onclick = newGame;
+
+document.getElementById("undo").onclick = () => {
+  if (busy || aiThinking) return;
+
+  game.undo();
+  if (game.turn() !== playerColor) game.undo();
+
+  selected = null;
+  lastMove = null;
+  clearSuggestions();
+  render();
 };
 
-const centerSquares = ["d4", "d5", "e4", "e5"];
-const developmentSquares = ["c3", "f3", "c6", "f6", "c4", "f4", "c5", "f5"];
+askAIButton.onclick = askAI;
 
-const pieceValues = {
-  p: 100, n: 320, b: 330, r: 500, q: 900, k: 0
-};
-
-const pieceSquare = {
-  p: [
-    0,0,0,0,0,0,0,0,
-    50,50,50,50,50,50,50,50,
-    10,10,20,30,30,20,10,10,
-    5,5,10,25,25,10,5,5,
-    0,0,0,20,20,0,0,0,
-    5,-5,-10,0,0,-10,-5,5,
-    5,10,10,-20,-20,10,10,5,
+initGame();
+</script>
+</body>
+</html>0,10,10,5,
     0,0,0,0,0,0,0,0
   ],
   n: [
